@@ -8,6 +8,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
@@ -32,7 +33,12 @@ public class ClientController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-
+        Platform.runLater(()->{
+            Stage stage = (Stage) txtServerIP.getScene().getWindow();
+            stage.setOnCloseRequest(event -> {
+                disconnect();
+            });
+        });
     }
 
     // UI Methods
