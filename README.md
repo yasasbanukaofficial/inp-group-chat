@@ -27,6 +27,12 @@
 
 ### Screenshot of the working application
 
-1. Server
+### 1. Server
 
-2. Client (Multiple Clients)
+   ![Server](./src/main/resources/assets/server-screenshot.png)
+
+---
+
+### 2. Client (Multiple Clients)
+
+   ![Client](./src/main/resources/assets/multiple-client-screenshot.png)
