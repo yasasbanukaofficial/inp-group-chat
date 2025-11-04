@@ -50,10 +50,10 @@ public class ClientController implements Initializable {
                     dOS.writeUTF(txtUsername.getText());
                     dOS.flush();
 
-                    new Thread(() -> handleMessages(clientSocket)).start();
+                    new Thread(() -> handleMessages(clientSocket), "Server Thread").start();
                     Platform.runLater(() -> {
                         statusMsg.setText("Connected to server");
-                        btnConnect.setText("Disconnect");
+                        btnConnect.setText("Leave");
                         btnConnect.setStyle("-fx-background-color: red; -fx-text-fill: white;");
                         btnConnect.setOnAction(e -> {
                             disconnect();
@@ -63,7 +63,7 @@ public class ClientController implements Initializable {
             } catch (Exception e) {
                 e.printStackTrace();
             }
-        }).start();
+        }, "Connection Thread").start();
     }
 
     private void disconnect() {

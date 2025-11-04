@@ -1,7 +1,5 @@
 package lk.ijse.inpgroupchat.controller;
 
-import javafx.application.Platform;
-
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.EOFException;
@@ -23,17 +21,17 @@ public class ServerController {
                     clientSocket = serverSocket.accept();
                     DataOutputStream dOS = new DataOutputStream(clientSocket.getOutputStream());
                     clientList.add(dOS);
-                    new Thread(() -> handleMessages(clientSocket, dOS)).start();
+                    new Thread(() -> clientHandler(clientSocket, dOS), "Client Handling Thread").start();
                 }
             } catch (EOFException eo) {
                 System.out.println("Client disconnected");
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
-        }).start();
+        },"Connection Thread").start();
     }
 
-    private void handleMessages(Socket clientSocket, DataOutputStream dOS) {
+    private void clientHandler(Socket clientSocket, DataOutputStream dOS) {
         try {
             DataInputStream input = new DataInputStream(clientSocket.getInputStream());
             String username = input.readUTF();
