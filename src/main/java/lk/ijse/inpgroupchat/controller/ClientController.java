@@ -1,14 +1,18 @@
 package lk.ijse.inpgroupchat.controller;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TextField;
+import javafx.geometry.Pos;
+import javafx.scene.control.*;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
+import java.io.DataInputStream;
+import java.io.DataOutputStream;
+import java.io.IOException;
+import java.net.Socket;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -22,6 +26,10 @@ public class ClientController implements Initializable {
     public TextField txtMessage;
     public Button btnSend;
 
+    private Socket clientSocket;
+    private DataInputStream dIS;
+    private DataOutputStream dOS;
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
@@ -29,9 +37,50 @@ public class ClientController implements Initializable {
 
     @FXML
     public void connectServer(ActionEvent actionEvent) {
+        new Thread(() -> {
+            try {
+                if (txtUsername.getText().isEmpty()) {
+                    Platform.runLater(() -> new Alert(Alert.AlertType.ERROR, "Invalid username").show());
+                    return;
+                }
+                if (clientSocket == null || clientSocket.isClosed()) {
+                    clientSocket = new Socket("localhost", 3000);
+                    dIS = new DataInputStream(clientSocket.getInputStream());
+                    dOS = new DataOutputStream(clientSocket.getOutputStream());
+
+                    dOS.writeUTF(txtUsername.getText());
+                    dOS.flush();
+
+                    new Thread(() -> handleMessages(clientSocket)).start();
+                    Platform.runLater(() -> {
+                        statusMsg.setText("Connected to server");
+                        btnConnect.setText("Connected");
+                        btnConnect.setDisable(true);
+                    });
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }).start();
+    }
+
+    private void handleMessages(Socket clientSocket) {
+        try {
+            while (!clientSocket.isClosed()) {
+                String msg = dIS.readUTF();
+                displayMsg(msg, "server");
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    private void displayMsg(String inputMsg, String sender) {
+
     }
 
     @FXML
     public void sendMsg(ActionEvent actionEvent) {
+
     }
 }
