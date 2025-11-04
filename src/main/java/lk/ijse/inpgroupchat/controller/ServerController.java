@@ -42,7 +42,7 @@ public class ServerController {
                 broadcastMsg(username + ": " + msg, "client", dOS);
             }
         } catch (EOFException eo) {
-            broadcastMsg(username + "left the chat", "sys", dOS);
+            broadcastMsg(username + " left the chat", "server", dOS);
             clientList.removeIf(clientDOS -> clientDOS == dOS);
         } catch (IOException e) {
             e.printStackTrace();
