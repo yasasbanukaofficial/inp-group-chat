@@ -4,6 +4,7 @@ import javafx.application.Platform;
 
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
+import java.io.EOFException;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
@@ -12,7 +13,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class ServerController {
     private Socket clientSocket;
-    private List<DataOutputStream> clientList = new CopyOnWriteArrayList<>();
+    private final List<DataOutputStream> clientList = new CopyOnWriteArrayList<>();
 
     public void enableConnection() {
         new Thread(() -> {
@@ -24,6 +25,8 @@ public class ServerController {
                     clientList.add(dOS);
                     new Thread(() -> handleMessages(clientSocket, dOS)).start();
                 }
+            } catch (EOFException eo) {
+                System.out.println("Client disconnected");
             } catch (Exception e) {
                 throw new RuntimeException(e);
             }
@@ -40,6 +43,9 @@ public class ServerController {
                 broadcastMsg(username + ": " + msg, "client", dOS);
             }
 
+        } catch (EOFException eo) {
+            clientList.removeIf(clientDOS -> clientDOS == dOS);
+            System.out.println("Client disconnected");
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -53,6 +59,7 @@ public class ServerController {
                 d.writeUTF(inputMsg);
                 d.flush();
             } catch (IOException e) {
+                clientList.remove(d);
                 throw new RuntimeException(e);
             }
         }

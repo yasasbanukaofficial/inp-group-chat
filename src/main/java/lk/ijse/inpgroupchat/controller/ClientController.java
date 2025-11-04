@@ -53,14 +53,27 @@ public class ClientController implements Initializable {
                     new Thread(() -> handleMessages(clientSocket)).start();
                     Platform.runLater(() -> {
                         statusMsg.setText("Connected to server");
-                        btnConnect.setText("Connected");
-                        btnConnect.setDisable(true);
+                        btnConnect.setText("Disconnect");
+                        btnConnect.setStyle("-fx-background-color: red; -fx-text-fill: white;");
+                        btnConnect.setOnAction(e -> {
+                            disconnect();
+                        });
                     });
                 }
             } catch (Exception e) {
                 e.printStackTrace();
             }
         }).start();
+    }
+
+    private void disconnect() {
+        try {
+            dIS.close();
+            dOS.close();
+            clientSocket.close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private void handleMessages(Socket clientSocket) {
@@ -70,7 +83,7 @@ public class ClientController implements Initializable {
                 displayMsg(msg, "server");
             }
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.out.println("Client socket closed.");
         }
     }
 
@@ -78,7 +91,7 @@ public class ClientController implements Initializable {
         HBox bubble = new HBox();
         Label msg = new Label(inputMsg);
         msg.setWrapText(true);
-        msg.setStyle("-fx-background-color: #4a90e2; -fx-text-fill: white; -fx-padding: 8 12; -fx-background-radius: 15;");
+        msg.setStyle("-fx-background-color: slateBlue; -fx-text-fill: white; -fx-padding: 8 12; -fx-background-radius: 15;");
         bubble.getChildren().add(msg);
         bubble.setAlignment(
                 sender.equalsIgnoreCase("client") ? Pos.BASELINE_RIGHT :

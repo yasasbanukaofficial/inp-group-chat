@@ -24,7 +24,7 @@
         <Pane HBox.hgrow="ALWAYS" />
 
         <TextField fx:id="txtUsername" prefHeight="36" prefWidth="110" promptText="Username" style="-fx-background-radius:10; -fx-background-color:#F0F3F7; -fx-border-width:0; -fx-prompt-text-fill:#9AA7B2;" />
-        <Button fx:id="btnConnect" onAction="#connectServer" prefHeight="36" prefWidth="80" style="-fx-background-radius:10; -fx-background-color:#10B981; -fx-text-fill:white; -fx-font-weight:600;" text="Connect" />
+        <Button fx:id="btnConnect" onAction="#connectServer" prefHeight="36" prefWidth="80" style="-fx-background-radius: 10; -fx-background-color: slateBlue; -fx-text-fill: white; -fx-font-weight: 600;" text="Connect" />
     </HBox>
 
     <ScrollPane fx:id="scrollPane" fitToWidth="true" pannable="true" style="-fx-background-color:transparent;" AnchorPane.bottomAnchor="86" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="72">
