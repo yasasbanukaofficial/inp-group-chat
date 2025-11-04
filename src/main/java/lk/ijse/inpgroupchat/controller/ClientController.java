@@ -76,11 +76,28 @@ public class ClientController implements Initializable {
     }
 
     private void displayMsg(String inputMsg, String sender) {
-
+        HBox bubble = new HBox();
+        Label msg = new Label(inputMsg);
+        msg.setWrapText(true);
+        msg.setStyle("-fx-background-color: #4a90e2; -fx-text-fill: white; -fx-padding: 8 12; -fx-background-radius: 15;");
+        bubble.getChildren().add(msg);
+        bubble.setAlignment(
+                sender.equalsIgnoreCase("client") ? Pos.BASELINE_RIGHT :
+                        sender.equalsIgnoreCase("server") ? Pos.BASELINE_LEFT : Pos.BASELINE_CENTER
+        );
+        Platform.runLater(() -> messagesVBox.getChildren().add(bubble));
     }
 
     @FXML
     public void sendMsg(ActionEvent actionEvent) {
-
+        try {
+            if (!clientSocket.isClosed()) {
+                dOS.writeUTF(txtMessage.getText());
+                dOS.flush();
+                displayMsg(txtUsername.getText() + ": "+ txtMessage.getText(), "client");
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 }
