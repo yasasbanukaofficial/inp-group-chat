@@ -68,6 +68,7 @@ public class ClientController implements Initializable {
 
     private void disconnect() {
         try {
+            Platform.runLater(() -> displayMsg("Disconnected from the server", "system"));
             dIS.close();
             dOS.close();
             clientSocket.close();
