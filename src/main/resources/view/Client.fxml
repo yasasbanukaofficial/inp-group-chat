@@ -9,10 +9,9 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="780.0" prefWidth="360.0" style="-fx-background-color: #F6F7FB;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.inpgroupchat.controller.ClientController">
+<AnchorPane prefHeight="780.0" prefWidth="440.0" style="-fx-background-color: #F6F7FB;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.inpgroupchat.controller.ClientController">
 
     <HBox alignment="CENTER_LEFT" prefHeight="72.0" spacing="8.0" style="-fx-padding:12 12 12 12; -fx-background-color: white; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
 
@@ -24,6 +23,7 @@
         <Pane HBox.hgrow="ALWAYS" />
 
         <TextField fx:id="txtUsername" prefHeight="36" prefWidth="110" promptText="Username" style="-fx-background-radius:10; -fx-background-color:#F0F3F7; -fx-border-width:0; -fx-prompt-text-fill:#9AA7B2;" />
+      <TextField fx:id="txtServerIP" prefHeight="36" prefWidth="110" promptText="Server IP" style="-fx-background-radius:10; -fx-background-color:#F0F3F7; -fx-border-width:0; -fx-prompt-text-fill:#9AA7B2;" />
         <Button fx:id="btnConnect" onAction="#connectServer" prefHeight="36" prefWidth="80" style="-fx-background-radius: 10; -fx-background-color: slateBlue; -fx-text-fill: white; -fx-font-weight: 600;" text="Connect" />
     </HBox>
 
@@ -32,19 +32,17 @@
     </ScrollPane>
 
     <AnchorPane prefHeight="86" style="-fx-background-color:transparent;" AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
-        <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding:12; -fx-background-color: white; -fx-background-radius:18; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);" AnchorPane.bottomAnchor="12" AnchorPane.leftAnchor="12" AnchorPane.rightAnchor="12">
+        <HBox alignment="CENTER_LEFT" prefHeight="63.0" prefWidth="376.0" spacing="10" style="-fx-padding:12; -fx-background-color: white; -fx-background-radius:18; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 2);" AnchorPane.bottomAnchor="12" AnchorPane.leftAnchor="12" AnchorPane.rightAnchor="12">
 
             <TextField fx:id="txtMessage" promptText="Message..." style="-fx-background-color: transparent; -fx-border-width:0; -fx-font-size:14; -fx-prompt-text-fill:#9AA7B2;" HBox.hgrow="ALWAYS" />
-
-            <Region prefWidth="54" />
+   
+              <Button fx:id="btnSend" onAction="#sendMsg" prefHeight="56" prefWidth="56" style="-fx-border-radius: 28; -fx-background-color: white; -fx-text-fill: white; -fx-font-weight: 700; -fx-border-color: black; -fx-background-radius: 28;">
+               <graphic>
+                   <ImageView fitHeight="20" fitWidth="20">
+                       <Image url="@../assets/send.png" />
+                   </ImageView>
+               </graphic>
+           </Button>
         </HBox>
-
-        <Button fx:id="btnSend" layoutX="280" layoutY="12" onAction="#sendMsg" prefHeight="56" prefWidth="56" style="-fx-border-radius: 28; -fx-background-color: white; -fx-text-fill: white; -fx-font-weight: 700; -fx-border-color: black; -fx-background-radius: 28;">
-            <graphic>
-                <ImageView fitHeight="20" fitWidth="20">
-                    <Image url="@../assets/send.png" />
-                </ImageView>
-            </graphic>
-        </Button>
     </AnchorPane>
 </AnchorPane>

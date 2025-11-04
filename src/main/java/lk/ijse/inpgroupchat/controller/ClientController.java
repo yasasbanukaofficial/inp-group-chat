@@ -24,6 +24,7 @@ public class ClientController implements Initializable {
     public VBox messagesVBox;
     public TextField txtMessage;
     public Button btnSend;
+    public TextField txtServerIP;
 
     private Socket clientSocket;
     private DataInputStream dIS;
@@ -38,12 +39,12 @@ public class ClientController implements Initializable {
     public void connectServer(ActionEvent actionEvent) {
         new Thread(() -> {
             try {
-                if (txtUsername.getText().isEmpty()) {
-                    Platform.runLater(() -> new Alert(Alert.AlertType.ERROR, "Invalid username").show());
+                if (txtUsername.getText().isEmpty() || txtServerIP.getText().isEmpty()) {
+                    Platform.runLater(() -> new Alert(Alert.AlertType.ERROR, "Invalid username or IP address").show());
                     return;
                 }
                 if (clientSocket == null || clientSocket.isClosed()) {
-                    clientSocket = new Socket("localhost", 3000);
+                    clientSocket = new Socket(txtServerIP.getText(), 3000);
                     dIS = new DataInputStream(clientSocket.getInputStream());
                     dOS = new DataOutputStream(clientSocket.getOutputStream());
 
