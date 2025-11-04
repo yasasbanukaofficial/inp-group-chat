@@ -22,7 +22,6 @@ public class ClientController implements Initializable {
     public Button btnConnect;
     public ScrollPane scrollPane;
     public VBox messagesVBox;
-    public Button btnAttach;
     public TextField txtMessage;
     public Button btnSend;
 
@@ -95,6 +94,7 @@ public class ClientController implements Initializable {
                 dOS.writeUTF(txtMessage.getText());
                 dOS.flush();
                 displayMsg(txtUsername.getText() + ": "+ txtMessage.getText(), "client");
+                txtMessage.setText("");
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
