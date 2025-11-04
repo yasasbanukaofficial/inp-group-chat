@@ -39,7 +39,7 @@
             <Region prefWidth="54" />
         </HBox>
 
-        <Button fx:id="btnSend" layoutX="280" layoutY="12" onAction="#sendMsg" prefHeight="56" prefWidth="56" style="-fx-border-radius: 28; -fx-background-color: white; -fx-text-fill: white; -fx-font-weight: 700; -fx-border-color: black;">
+        <Button fx:id="btnSend" layoutX="280" layoutY="12" onAction="#sendMsg" prefHeight="56" prefWidth="56" style="-fx-border-radius: 28; -fx-background-color: white; -fx-text-fill: white; -fx-font-weight: 700; -fx-border-color: black; -fx-background-radius: 28;">
             <graphic>
                 <ImageView fitHeight="20" fitWidth="20">
                     <Image url="@../assets/send.png" />
