@@ -90,7 +90,7 @@ public class ClientController implements Initializable {
     @FXML
     public void sendMsg(ActionEvent actionEvent) {
         try {
-            if (!clientSocket.isClosed()) {
+            if (!clientSocket.isClosed() && !txtMessage.getText().isEmpty()) {
                 dOS.writeUTF(txtMessage.getText());
                 dOS.flush();
                 displayMsg(txtUsername.getText() + ": "+ txtMessage.getText(), "client");
