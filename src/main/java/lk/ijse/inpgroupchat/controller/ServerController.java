@@ -32,18 +32,18 @@ public class ServerController {
     }
 
     private void clientHandler(Socket clientSocket, DataOutputStream dOS) {
+        String username = "";
         try {
             DataInputStream input = new DataInputStream(clientSocket.getInputStream());
-            String username = input.readUTF();
+            username = input.readUTF();
             broadcastMsg(username + " joined the conversation", "sys", dOS);
             while (!clientSocket.isClosed()) {
                 String msg = input.readUTF();
                 broadcastMsg(username + ": " + msg, "client", dOS);
             }
-
         } catch (EOFException eo) {
+            broadcastMsg(username + "left the chat", "sys", dOS);
             clientList.removeIf(clientDOS -> clientDOS == dOS);
-            System.out.println("Client disconnected");
         } catch (IOException e) {
             e.printStackTrace();
         }
