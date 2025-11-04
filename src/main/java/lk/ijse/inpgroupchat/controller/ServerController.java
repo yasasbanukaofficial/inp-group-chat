@@ -12,8 +12,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class ServerController {
     private Socket clientSocket;
-    private DataOutputStream dataOutputStream;
     private List<DataOutputStream> clientList = new CopyOnWriteArrayList<>();
+
     public void enableConnection() {
         new Thread(() -> {
             try (ServerSocket serverSocket = new ServerSocket(3000)) {
