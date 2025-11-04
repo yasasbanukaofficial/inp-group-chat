@@ -35,6 +35,7 @@ public class ClientController implements Initializable {
 
     }
 
+    // UI Methods
     @FXML
     public void connectServer(ActionEvent actionEvent) {
         new Thread(() -> {
@@ -67,6 +68,22 @@ public class ClientController implements Initializable {
         }, "Connection Thread").start();
     }
 
+    @FXML
+    public void sendMsg(ActionEvent actionEvent) {
+        try {
+            if (!clientSocket.isClosed() && !txtMessage.getText().isEmpty()) {
+                dOS.writeUTF(txtMessage.getText());
+                dOS.flush();
+                displayMsg(txtUsername.getText() + ": "+ txtMessage.getText(), "client");
+                txtMessage.setText("");
+            }
+        } catch (IOException e) {
+            System.out.println("Error when sending a message : " +  e.getMessage());
+        }
+    }
+
+
+    // Utility Methods
     private void disconnect() {
         try {
             Platform.runLater(() -> displayMsg("Disconnected from the server", "system"));
@@ -74,6 +91,7 @@ public class ClientController implements Initializable {
             dOS.close();
             clientSocket.close();
         } catch (IOException e) {
+            System.out.println("Disconnected from the server");
             throw new RuntimeException(e);
         }
     }
@@ -100,19 +118,5 @@ public class ClientController implements Initializable {
                         sender.equalsIgnoreCase("server") ? Pos.BASELINE_LEFT : Pos.BASELINE_CENTER
         );
         Platform.runLater(() -> messagesVBox.getChildren().add(bubble));
-    }
-
-    @FXML
-    public void sendMsg(ActionEvent actionEvent) {
-        try {
-            if (!clientSocket.isClosed() && !txtMessage.getText().isEmpty()) {
-                dOS.writeUTF(txtMessage.getText());
-                dOS.flush();
-                displayMsg(txtUsername.getText() + ": "+ txtMessage.getText(), "client");
-                txtMessage.setText("");
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
     }
 }
